@@ -135,10 +135,8 @@
     font-family: 'Quattrocento', serif; font-weight: 700; font-size: 26px; line-height: 1; color: var(--gold);
     white-space: nowrap; text-align: center;
   }
+  .event-time .inicio { display: block; margin-top: 8px; font-family: 'Manrope', sans-serif; font-size: 9.5px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--cream-dim); }
   .event-time .ampm { font-family: 'Manrope', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; margin-left: 3px; text-transform: uppercase; }
-  .event-time .fin { display: block; margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--line); font-size: 19px; color: var(--cream); }
-  .event-time .fin .ampm { font-size: 10px; }
-  .event-time .fin-label { display: block; margin-bottom: 5px; font-family: 'Manrope', sans-serif; font-size: 9.5px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--cream-dim); }
   .event-body h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; color: var(--cream); }
   .event-body p { margin: 0; font-size: 14px; color: var(--cream-dim); line-height: 1.55; }
   .map-btns { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
@@ -266,7 +264,6 @@ const CONFIG = {
   fechaTexto: "Viernes 11 de diciembre de 2026",
   fechaCorta: "11 · 12 · 2026",
   hora: "12:00 pm",                            // hora de inicio
-  horaFin: "5:00 pm",                          // hora de finalización
   fechaHora: "2026-12-11T12:00:00",            // fecha y hora de inicio para la cuenta regresiva
 
   mensaje: "«Paso a paso llegamos lejos este año. Ahora toca celebrar juntos, con el corazón grande como un mamut.»",
@@ -279,7 +276,8 @@ const CONFIG = {
   },
 
   notas: [
-    { icono: "⚽", texto: "<strong>¡Ven listo para divertirte!</strong><br>Una tarde de fútbol, buena comida, risas y regalos con toda la familia Mamut." }
+    { icono: "⚽", texto: "<strong>¡Arrancamos con un partido de fútbol!</strong><br>Después del partido habrá duchas disponibles para cambiarse y dar inicio al convivio con toda la familia Mamut." },
+    { icono: "👕", texto: "<strong>Código de vestimenta</strong><br><strong>Ropa deportiva</strong> para las actividades.<br>Trae también <strong>ropa casual</strong> para cambiarte y disfrutar el convivio." }
   ],
 
   whatsapp: "50251574805",                     // número que recibe las confirmaciones (con código de país, sin + ni espacios)
@@ -290,14 +288,14 @@ const CONFIG = {
 
 document.querySelectorAll('[data-f]').forEach(el => el.textContent = CONFIG[el.dataset.f]);
 document.getElementById('heroLine').innerHTML =
-  '<strong>' + CONFIG.fechaTexto + '</strong><br>de ' + CONFIG.hora + ' a ' + CONFIG.horaFin + '<br><br>Gracias por cada paso que dimos juntos este año.';
+  '<strong>' + CONFIG.fechaTexto + '</strong><br>a las ' + CONFIG.hora + '<br><br>Gracias por cada paso que dimos juntos este año.';
 document.getElementById('heroVerse').textContent = CONFIG.mensaje;
 
 const L = CONFIG.lugar;
 const fmtHora = h => h.replace(/\s*(am|pm)$/i, '<span class="ampm">$1</span>');
 document.getElementById('programa').innerHTML = `
   <div class="event-item">
-    <div class="event-time">${fmtHora(CONFIG.hora)}<span class="fin"><span class="fin-label">hasta</span>${fmtHora(CONFIG.horaFin)}</span></div>
+    <div class="event-time">${fmtHora(CONFIG.hora)}<span class="inicio">inicio</span></div>
     <div class="event-body">
       <h3>${L.nombre}</h3>
       <p>${L.direccion}</p>
