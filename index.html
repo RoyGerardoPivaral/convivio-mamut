@@ -198,7 +198,7 @@
       <polygon points="110,79 113.5,88 123,88 115.5,94 118.5,103 110,97.5 101.5,103 104.5,94 97,88 106.5,88" fill="#FFFFFF"/>
     </svg>
   </button>
-  <div class="splash-hint">Toca el sobre para abrir tu invitación</div>
+  <div class="splash-hint">Abre el sobre, tenemos algo para ti ✨</div>
 </div>
 
 <div class="wrap">
@@ -208,7 +208,7 @@
     <div class="marca marca-hero anim" style="animation-delay:.05s"><img src="img/logo-mamut.jpg" alt="Calzado Mamut, S.A."></div>
     <div class="hero-eyebrow anim" style="animation-delay:.2s" data-f="encabezado"></div>
     <p class="hero-name anim" style="animation-delay:.4s" data-f="evento"></p>
-    <h1 class="hero-title anim" style="animation-delay:.65s">Te invitamos</h1>
+    <h1 class="hero-title anim" style="animation-delay:.65s">¡Estás invitado!</h1>
     <div class="hero-divider"></div>
     <p class="hero-line anim" style="animation-delay:1.3s" id="heroLine"></p>
     <p class="hero-verse anim" style="animation-delay:1.6s" id="heroVerse"></p>
@@ -222,28 +222,28 @@
   </div>
 
   <div class="section">
-    <div class="section-label">Lugar del evento</div>
+    <div class="section-label">¿Dónde nos vemos?</div>
     <div id="programa"></div>
   </div>
 
   <div id="notas"></div>
 
   <div class="section rsvp">
-    <div class="section-label">Confirma tu asistencia</div>
-    <p class="lead">Queremos compartir este momento contigo.<br>Cuéntanos si nos acompañarás.</p>
+    <div class="section-label">¿Contamos contigo?</div>
+    <p class="lead">La fiesta no está completa sin ti.<br>Déjanos saber si vienes.</p>
     <form class="rsvp-form" id="rsvpForm">
       <input type="text" id="guestName" placeholder="Tu nombre completo" required>
       <select id="guestAttend" required>
-        <option value="" disabled selected>¿Asistirás?</option>
-        <option value="Sí asistiré">Sí, ahí estaré 🎄</option>
-        <option value="No podré asistir">No podré asistir</option>
+        <option value="" disabled selected>¿Vienes al convivio?</option>
+        <option value="Sí asistiré">¡Claro que sí, ahí nos vemos! 🎁</option>
+        <option value="No podré asistir">Esta vez no podré ir</option>
       </select>
       <button type="submit" class="rsvp-btn">Confirmar por WhatsApp</button>
     </form>
     <div class="confirmed-box" id="confirmedBox">
       <div class="check">✓</div>
-      <h3>¡Casi listo!</h3>
-      <p>Se abrirá WhatsApp con tu mensaje de confirmación ya redactado. Solo envíalo para que quede registrada tu respuesta.</p>
+      <h3>¡Ya casi!</h3>
+      <p>Te llevamos a WhatsApp con tu respuesta lista. Solo presiona enviar y quedará confirmada.</p>
       <a class="wa-btn" id="waLink" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
     </div>
   </div>
@@ -259,7 +259,7 @@
    ✏️  EDITA AQUÍ LOS DATOS DE LA INVITACIÓN
    ===================================================================== */
 const CONFIG = {
-  encabezado: "Navidad 2026",
+  encabezado: "Felices fiestas 2026",
   evento: "Convivio Calzado Mamut",
   fechaTexto: "Viernes 11 de diciembre de 2026",
   fechaCorta: "11 · 12 · 2026",
@@ -267,7 +267,7 @@ const CONFIG = {
   horaFin: "5:00 pm",                          // hora de finalización
   fechaHora: "2026-12-11T12:00:00",            // fecha y hora de inicio para la cuenta regresiva
 
-  mensaje: "«Que la alegría de esta Navidad nos una y nos llene de esperanza para el año que viene.»",
+  mensaje: "«Paso a paso llegamos lejos este año. Ahora toca celebrar juntos, con el corazón grande como un mamut.»",
 
   lugar: {
     nombre: "Futgol",
@@ -277,7 +277,7 @@ const CONFIG = {
   },
 
   notas: [
-    { icono: "🎄", texto: "<strong>¡Te esperamos!</strong><br>Ven a compartir una tarde de convivencia, alegría y espíritu navideño con todo el equipo." }
+    { icono: "⚽", texto: "<strong>¡Ven listo para divertirte!</strong><br>Una tarde de fútbol, buena comida, risas y regalos con toda la familia Mamut." }
   ],
 
   whatsapp: "50251574805",                     // número que recibe las confirmaciones (con código de país, sin + ni espacios)
@@ -288,7 +288,7 @@ const CONFIG = {
 
 document.querySelectorAll('[data-f]').forEach(el => el.textContent = CONFIG[el.dataset.f]);
 document.getElementById('heroLine').innerHTML =
-  '<strong>' + CONFIG.fechaTexto + '</strong><br>de ' + CONFIG.hora + ' a ' + CONFIG.horaFin + '<br><br>Celebremos juntos el cierre de un año lleno de logros.';
+  '<strong>' + CONFIG.fechaTexto + '</strong><br>de ' + CONFIG.hora + ' a ' + CONFIG.horaFin + '<br><br>Gracias por cada paso que dimos juntos este año.';
 document.getElementById('heroVerse').textContent = CONFIG.mensaje;
 
 const L = CONFIG.lugar;
@@ -363,7 +363,7 @@ document.getElementById('sobreBtn').addEventListener('click', function () {
 const eventDate = new Date(CONFIG.fechaHora).getTime();
 function tick() {
   const d = eventDate - Date.now();
-  if (d < 0) { document.getElementById('countdown').innerHTML = '<div class="cd-done">¡Hoy es el gran día! 🎄</div>'; return; }
+  if (d < 0) { document.getElementById('countdown').innerHTML = '<div class="cd-done">¡Llegó el día del convivio! 🎉</div>'; return; }
   const pad = n => String(n).padStart(2, '0');
   document.getElementById('cd-days').textContent = pad(Math.floor(d / 864e5));
   document.getElementById('cd-hours').textContent = pad(Math.floor(d % 864e5 / 36e5));
@@ -378,7 +378,7 @@ document.getElementById('rsvpForm').addEventListener('submit', function (e) {
   const name = document.getElementById('guestName').value.trim();
   const attend = document.getElementById('guestAttend').value;
   if (!name || !attend) return;
-  const msg = '¡Hola! Respuesta para el ' + CONFIG.evento + ' (' + CONFIG.fechaTexto + ').\n' +
+  const msg = '¡Hola! Mi respuesta para el ' + CONFIG.evento + ' (' + CONFIG.fechaTexto + ').\n' +
               'Nombre: ' + name + '\n' + attend;
   const url = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg);
   document.getElementById('waLink').href = url;
